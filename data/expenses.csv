@@ -1,0 +1,4 @@
+expenseId,amount,category,description,date,paymentMode
+2,80.0,"Food","Dinner","02-12-2026","UPI"
+3,100.0,"Shopping","Cloths","02-12-2026","UPI"
+4,500.0,"Shopping","Cloths","02-12-2026","UPI"

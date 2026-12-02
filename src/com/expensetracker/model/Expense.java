@@ -1,4 +1,3 @@
-
 package com.expensetracker.model;
 
 import com.expensetracker.exception.InvalidAmountException;
@@ -14,6 +13,8 @@ import java.time.format.ResolverStyle;
 
 public class Expense {
 
+    // Instance and static variables
+
     private static int idCounter = 0;
 
     private final int expenseId;
@@ -23,9 +24,15 @@ public class Expense {
     private String date;
     private String paymentMode;
 
-    // Constructor
-    public Expense(double amount, String category, String description, String date, String paymentMode)
-            throws InvalidAmountException, InvalidCategoryException, InvalidDescriptionException, InvalidDateException,
+    // Constructor 1: Create a new expense
+
+    public Expense(double amount, String category,
+                   String description, String date,
+                   String paymentMode)
+            throws InvalidAmountException,
+            InvalidCategoryException,
+            InvalidDescriptionException,
+            InvalidDateException,
             InvalidPaymentModeException {
 
         setAmount(amount);
@@ -34,8 +41,54 @@ public class Expense {
         setDate(date);
         setPaymentMode(paymentMode);
 
-        // Generate ID after successful validation
         expenseId = ++idCounter;
+    }
+
+    // Constructor 2: Restore an existing expense from CSV
+
+    public Expense(int expenseId, double amount,
+                   String category, String description,
+                   String date, String paymentMode)
+            throws InvalidAmountException,
+            InvalidCategoryException,
+            InvalidDescriptionException,
+            InvalidDateException,
+            InvalidPaymentModeException {
+
+        if (expenseId <= 0) {
+            throw new IllegalArgumentException(
+                    "Expense ID must be positive"
+            );
+        }
+
+        setAmount(amount);
+        setCategory(category);
+        setDescription(description);
+        setDate(date);
+        setPaymentMode(paymentMode);
+
+        this.expenseId = expenseId;
+
+        restoreIdCounter(expenseId);
+    }
+
+    // ID counter management
+
+    public static int getIdCounter() {
+        return idCounter;
+    }
+
+    public static void restoreIdCounter(int lastId) {
+
+        if (lastId < 0) {
+            throw new IllegalArgumentException(
+                    "ID counter cannot be negative"
+            );
+        }
+
+        if (lastId > idCounter) {
+            idCounter = lastId;
+        }
     }
 
     // Getters
@@ -66,7 +119,6 @@ public class Expense {
 
     // Setters with validation
 
-    // Amount validation
     public void setAmount(double amount)
             throws InvalidAmountException {
 
@@ -74,42 +126,60 @@ public class Expense {
             this.amount = amount;
         } else {
             throw new InvalidAmountException(
-                    "Amount must be a positive and finite number");
+                    "Amount must be a positive and finite number"
+            );
         }
     }
 
-    // Category validation
     public void setCategory(String category)
             throws InvalidCategoryException {
 
         if (category == null || category.isBlank()) {
             throw new InvalidCategoryException(
-                    "Category cannot be empty");
-        } else {
-            this.category = category.strip();
+                    "Category cannot be empty"
+            );
         }
+
+        category = category.strip();
+
+        if (!category.matches("[a-zA-Z ]+")) {
+            throw new InvalidCategoryException(
+                    "Category must contain only letters and spaces"
+            );
+        }
+
+        this.category = category;
     }
 
-    // Description validation
     public void setDescription(String description)
             throws InvalidDescriptionException {
 
         if (description == null || description.isBlank()) {
-            throw new InvalidDescriptionException(
-                    "Description cannot be empty");
-        } else {
-            this.description = description.strip();
 
+            throw new InvalidDescriptionException(
+                    "Description cannot be empty"
+            );
         }
+
+        description = description.strip();
+
+        if (!description.matches(".*[a-zA-Z].*")) {
+
+            throw new InvalidDescriptionException(
+                    "Description must contain at least one letter"
+            );
+        }
+
+        this.description = description;
     }
 
-    // Date validation
     public void setDate(String date)
             throws InvalidDateException {
 
         if (date == null || date.isBlank()) {
             throw new InvalidDateException(
-                    "Date cannot be empty");
+                    "Date cannot be empty"
+            );
         }
 
         DateTimeFormatter formatter =
@@ -119,13 +189,14 @@ public class Expense {
         try {
             LocalDate.parse(date, formatter);
             this.date = date;
+
         } catch (DateTimeParseException e) {
             throw new InvalidDateException(
-                    "Enter a valid date in dd-MM-yyyy format");
+                    "Enter a valid date in dd-MM-yyyy format"
+            );
         }
     }
 
-    // Payment mode validation
     public void setPaymentMode(String paymentMode)
             throws InvalidPaymentModeException {
 
@@ -137,12 +208,16 @@ public class Expense {
 
         } else {
             throw new InvalidPaymentModeException(
-                    "Payment mode must be Cash or UPI");
+                    "Payment mode must be Cash or UPI"
+            );
         }
     }
 
+    // Display expense details
+
     @Override
     public String toString() {
+
         return "--------------------------------\n" +
                 "Expense ID  : " + expenseId + "\n" +
                 "Amount      : " + amount + "\n" +
