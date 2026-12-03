@@ -101,6 +101,7 @@ public class Expense {
         return amount;
     }
 
+
     public String getCategory() {
         return category;
     }
@@ -117,6 +118,7 @@ public class Expense {
         return paymentMode;
     }
 
+
     // Setters with validation
 
     public void setAmount(double amount)
@@ -130,6 +132,7 @@ public class Expense {
             );
         }
     }
+
 
     public void setCategory(String category)
             throws InvalidCategoryException {
@@ -150,6 +153,7 @@ public class Expense {
 
         this.category = category;
     }
+
 
     public void setDescription(String description)
             throws InvalidDescriptionException {
@@ -173,6 +177,7 @@ public class Expense {
         this.description = description;
     }
 
+
     public void setDate(String date)
             throws InvalidDateException {
 
@@ -181,6 +186,7 @@ public class Expense {
                     "Date cannot be empty"
             );
         }
+
 
         DateTimeFormatter formatter =
                 DateTimeFormatter.ofPattern("dd-MM-uuuu")
@@ -197,6 +203,7 @@ public class Expense {
         }
     }
 
+
     public void setPaymentMode(String paymentMode)
             throws InvalidPaymentModeException {
 
@@ -212,6 +219,7 @@ public class Expense {
             );
         }
     }
+
 
     // Display expense details
 

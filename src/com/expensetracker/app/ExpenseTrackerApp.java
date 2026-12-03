@@ -10,9 +10,9 @@ public class ExpenseTrackerApp {
             ExpenseUI expenseUI = new ExpenseUI();
             expenseUI.showMenu();
         } catch (IllegalStateException e) {
-            System.err.println("Application startup failed!");
-            System.err.println("Error: " + e.getMessage());
-            System.err.println("Please check your saved data files.");
+            System.out.println("Application startup failed!");
+            System.out.println("Error: " + e.getMessage());
+            System.out.println("Please check your saved data files.");
         }
     }
 }

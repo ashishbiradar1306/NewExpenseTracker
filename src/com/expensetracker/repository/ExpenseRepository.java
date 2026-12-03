@@ -104,11 +104,8 @@ public class ExpenseRepository {
         expenses.remove(index);
 
         try {
-
             saveExpenses();
-
             return true;
-
         } catch (IOException | RuntimeException e) {
 
             expenses.add(index, expense);
@@ -123,3 +120,5 @@ public class ExpenseRepository {
         ExpenseFileHandler.saveExpenses(expenses);
     }
 }
+
+

@@ -27,8 +27,6 @@ public class ExpenseTest {
             System.out.println(e.getMessage());
         }
 
-
-
         if (expense2 != null) {
             System.out.println(expense2);
         }
